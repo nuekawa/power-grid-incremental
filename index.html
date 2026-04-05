@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Power Grid Incremental</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <section class="brand-panel">
+          <h1>Power Grid Incremental</h1>
+          <div class="hero-power">
+            <span class="resource-label">Current Power</span>
+            <strong class="hero-power-value" id="power">0 W</strong>
+            <span class="hero-power-subvalue" id="pps">0 W/s</span>
+          </div>
+        </section>
+        <section class="resource-panel">
+          <article>
+            <span class="resource-label">Total Power</span>
+            <strong class="resource-value" id="total-power">0 W</strong>
+          </article>
+          <article>
+            <span class="resource-label">Grid Points</span>
+            <strong class="resource-value gold" id="gp">0</strong>
+          </article>
+          <article>
+            <span class="resource-label">Union Points</span>
+            <strong class="resource-value violet" id="gu">0</strong>
+          </article>
+        </section>
+      </header>
+
+      <main class="layout">
+        <section class="generator-column">
+          <div class="section-header">
+            <h2>Generators</h2>
+            <div class="buy-mode-group">
+              <button class="mode-button active" data-buy-mode="1">Buy x1</button>
+              <button class="mode-button" data-buy-mode="10">Buy x10</button>
+              <button class="mode-button" data-buy-mode="max">Buy Max</button>
+            </div>
+          </div>
+          <div id="generator-list" class="generator-list"></div>
+        </section>
+
+        <aside class="sidebar-panel">
+          <nav class="tab-strip tab-strip-six">
+            <button class="tab-button active" data-tab-button="upgrades">Upgrades</button>
+            <button class="tab-button" data-tab-button="research">Research</button>
+            <button class="tab-button" data-tab-button="transmission">Transmission</button>
+            <button class="tab-button" data-tab-button="grid-unification">Grid Unification</button>
+            <button class="tab-button" data-tab-button="stats">Stats</button>
+            <button class="tab-button" data-tab-button="settings">Settings</button>
+          </nav>
+
+          <div class="tab-content">
+            <section class="tab-panel" data-tab-panel="upgrades">
+              <h2>Facility Upgrades</h2>
+              <div id="upgrades-content" class="system-list"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="research" hidden>
+              <h2>Research</h2>
+              <div id="research-content" class="system-list"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="transmission" hidden>
+              <h2>Transmission</h2>
+              <div id="transmission-content" class="system-list"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="grid-unification" hidden>
+              <h2>Grid Unification</h2>
+              <div id="grid-unification-content" class="system-list"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="stats" hidden>
+              <h2>Stats</h2>
+              <div id="stats-content" class="system-list"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="settings" hidden>
+              <h2>Settings</h2>
+              <div id="settings-content" class="system-list"></div>
+            </section>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./break_infinity.min.js"></script>
+    <script src="./game-data.js"></script>
+    <script src="./state.js"></script>
+    <script src="./render.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
